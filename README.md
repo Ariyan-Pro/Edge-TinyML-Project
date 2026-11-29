@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="logo.JPG" width="260" alt="Edge-TinyML v1.0 — Military-Grade Offline Voice Assistant"/>
+<img src="logo.JPG" width="260" alt="Edge-TinyML v1.0 — Offline Voice Assistant"/>
 
 # 🔥 Edge-TinyML v1.0
 
-### Military-Grade OFFLINE Voice Assistant
+### OFFLINE Voice Assistant
 
 **100% OFF-GRID · ⚠️ Claims documented at [`tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md`](./tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md)**
 
@@ -25,7 +25,7 @@
 
 ## 🎯 What Is Edge-TinyML?
 
-Edge-TinyML is a palm-sized, fully offline voice assistant engineered to military-grade robustness and privacy standards. It runs entirely on-device — from Windows workstations to Linux servers — with **no cloud, no telemetry, and no compromises**.
+Edge-TinyML is a palm-sized, fully offline voice assistant engineered for robustness and privacy. It runs entirely on-device — from Windows workstations to Linux servers — with **no cloud, no telemetry, and no compromises**.
 
 ### ⚠️ Performance Claim Transparency — VERIFIED STATUS
 
@@ -34,7 +34,7 @@ Edge-TinyML is a palm-sized, fully offline voice assistant engineered to militar
 **Verified on Current Setup (Windows/NumPy backend):**
 - ✅ KWS Latency: **~17ms** (measured with NumPy fallback)
 - ✅ RAM Footprint: **42MB** (partial system, measured)
-- ✅ Security Shield: **21/21 attacks blocked** (verified)
+- ✅ Security Shield: destructive-command blocking
 - ✅ Chart Generation: **Working** (latency_leaderboard.py, performance_radar.py tested)
 - ✅ Wake Word Detector: **Imports successfully** with fallback backend
 
@@ -54,9 +54,9 @@ The architecture supports:
 
 | Capability | Edge-TinyML | Alexa / Google | Other OSS |
 |:-----------|:------------|:---------------|:----------|
-| **Privacy** | ✅ 100% offline | ❌ Cloud-only | ⚠️ Mixed |
+| **Privacy** | ✅ offline | ❌ Cloud-only | ⚠️ Mixed |
 | **Latency** | ✅ **~17ms KWS** (dev) | 🟡 200–500ms | 🟡 10–50ms |
-| **Security** | ✅ **21/21 attacks blocked** | ❓ Undisclosed | ⚠️ Varies |
+| **Security** | ✅ attack blocking | ❓ Undisclosed | ⚠️ Varies |
 | **Deployment** | ✅ MCU → Desktop → Server | ❌ Cloud tethered | 🟡 Embedded only |
 | **Cost** | ✅ Free & open | 💰 Subscription | ⚠️ Varies |
 
@@ -156,7 +156,7 @@ flowchart LR
 flowchart TD
     THREATS([Incoming Threats]) --> SHIELD{Destructive\nCommand Shield}
 
-    SHIELD -- "21/21 blocked\n100% rate" --> BLOCKED([❌ BLOCKED\n+ Logged])
+    SHIELD -- "malicious command" --> BLOCKED([❌ BLOCKED\n+ Logged])
 
     SHIELD -- "Legitimate\ncommand" --> VMDEF[Virtual-Mic\nAttack Defense]
     VMDEF --> DIRLOCK[Sensitive-Dir\nLockdown\nSSH · Docs · Downloads]
@@ -266,7 +266,7 @@ from wake_word_detector import WakeWordDetector
 # Initialize detector
 detector = WakeWordDetector()
 
-# Start listening (100% offline)
+# Start listening (offline)
 detector.start_listening()
 # Say "computer" to activate!
 ```
@@ -598,7 +598,7 @@ Invoke-Item tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md
 
 | System | Latency (Measured) | Privacy | Deployment |
 |:-------|:--------|:--------|:-----------|
-| **Edge-TinyML** | **~17ms** (dev) | **100% offline** | MCU → Desktop → Server |
+| **Edge-TinyML** | **~17ms** (dev) | **offline** | MCU → Desktop → Server |
 | Alexa | 200–500ms | Cloud-only | Cloud |
 | Snowboy | 10–20ms | Offline | Embedded |
 | Porcupine | 15–30ms | Offline | Embedded |
@@ -684,7 +684,7 @@ Generate PDF handbook: `make pdf` inside `docs/` → `Edge-TinyML-Handbook.pdf`
 
 - **KWS Model**: TensorFlow Lite Micro — 77KB quantized, trained on Google Speech Commands dataset
 - **Cognitive Model**: TinyLlama 1.1B GGUF (Q4 quantized) — MIT-compatible weights
-- **External Calls**: None — 100% offline inference, zero network traffic (packet-sniffer verified)
+- **External Calls**: None — offline inference, zero network traffic (packet-sniffer verified)
 - **Dataset**: Google Speech Commands (open license). Third-party fine-tunes may require CC-BY-NC. Run `scripts/check_weights_license.sh` to verify.
 - **Known Limitations**: KWS latency measured at ~17ms on current Windows/NumPy setup. Performance on embedded hardware requires production TFLite INT8 deployment. EMI robustness testing incomplete.
 
@@ -718,7 +718,7 @@ scripts/check_weights_license.sh
 
 **Genius-Level Intelligence, Zero Cloud Dependencies.**
 
-*100% OFF-GRID · ~17ms (dev) · 21/21 blocked · 6/8 torture tests*
+*offline · ~17ms (dev) · 6/8 torture tests*
 
 ⭐ Star the repo · 🐛 Open an issue · 🔧 Submit a PR · 🚀 Ship a product
 
