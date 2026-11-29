@@ -12,7 +12,7 @@ This document provides an honest assessment of Edge-TinyML performance claims. S
 
 | Claim | Status | Reality |
 |-------|--------|---------|
-| 3.64ms KWS Latency | 🔴 UNVERIFIED | No production model available for testing |
+| KWS Latency | 🔴 UNVERIFIED | No production model available for testing |
 | 99.6% Accuracy | 🔴 UNVERIFIED | No model, no benchmark dataset access |
 | 180-220MB RAM | 🔴 UNVERIFIED | Cannot measure without production deployment |
 | Phase-10 Certified | 🟡 SELF-CERTIFIED | Internal testing only, no external validation |
@@ -22,9 +22,9 @@ This document provides an honest assessment of Edge-TinyML performance claims. S
 
 ## DETAILED REALITY CHECK
 
-### 1. 🔴 3.64ms KWS Latency - UNVERIFIED
+### 1. 🔴 KWS Latency - UNVERIFIED
 
-**Claim:** Keyword spotting achieves 3.64ms inference latency
+**Claim:** Keyword spotting achieves low inference latency
 
 **Reality Check:**
 ```
@@ -122,7 +122,7 @@ Components Not Included in Measurements:
 Certification Claims:
 - "Phase-10 Global Hardening: CERTIFIED" (README.md)
 - "Mean Latency Drift: 0.08ms" (unverified)
-- "Military-grade operational" (marketing language)
+- "Robust operational" (marketing language)
 
 Reality:
 - No external audit performed
@@ -223,7 +223,7 @@ Target Deployment: Linux/Embedded (not yet deployed)
 
 | Metric | On Windows (Current) | On Linux (Target) | On MCU (Claimed) |
 |--------|---------------------|-------------------|------------------|
-| KWS Latency | ~17ms | ~5-10ms (estimated) | 3.64ms (claimed) |
+| KWS Latency | ~17ms | ~5-10ms (estimated) | claimed latency |
 | Memory Overhead | Higher (TF) | Lower (tflite_runtime) | Minimal |
 | Accuracy | Untested | Untested | 99.6% (claimed) |
 

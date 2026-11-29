@@ -1,12 +1,12 @@
-# Save as nuclear_fix.py
+# Save as force_reload.py
 import sys
 import importlib
 import os
 
-def nuclear_fix():
-    """Nuclear option - force reload everything"""
+def force_reload():
+    """Forced option - force reload everything"""
     
-    print("💥 NUCLEAR FIX: FORCING MODULE RELOAD")
+    print("💥 FORCED FIX: FORCING MODULE RELOAD")
     
     # Remove all cached modules related to our project
     modules_to_remove = []
@@ -37,8 +37,8 @@ def nuclear_fix():
         bridge = FreeGeminiBridge()
         
         if bridge.is_available:
-            print("🎉 BRIDGE IS FINALLY WORKING IN GOD-MODE CONTEXT!")
-            result = bridge.query("Say NUCLEAR SUCCESS if working in God-Mode.")
+            print("🎉 BRIDGE IS FINALLY WORKING IN EXPRESSIVE CONTEXT!")
+            result = bridge.query("Say FORCED SUCCESS if working in Expressive.")
             if result["success"]:
                 print(f"✅ GEMINI RESPONSE: {result['text']}")
             else:
@@ -50,4 +50,4 @@ def nuclear_fix():
         print(f"💥 ERROR: {e}")
 
 if __name__ == "__main__":
-    nuclear_fix()
+    force_reload()

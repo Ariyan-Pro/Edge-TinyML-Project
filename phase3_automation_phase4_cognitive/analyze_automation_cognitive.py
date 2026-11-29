@@ -125,7 +125,7 @@ def generate_organization_plan(categories):
 ### KEEP (Core Functionality):
 - **AI Core**: hybrid_voice_assistant.py, memory_manager.py, working_llm_interface.py
 - **System Control**: automation_core.py
-- **Voice Interface**: enhanced_voice_pipeline.py, god_mode_emotional_genius.py
+- **Voice Interface**: enhanced_voice_pipeline.py, expressive_emotional_genius.py
 - **Utilities**: main.py, perform_cleanup.py, final_system_test.py
 
 ### EVALUATE (Potential cleanup):

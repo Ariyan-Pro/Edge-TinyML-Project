@@ -75,10 +75,10 @@ class StrategicGUI:
     def load_components(self):
         """Load strategic components"""
         try:
-            from ultimate_strategic_wake_word import UltimateStrategicDetector
+            from strategic_wake_word import StrategicWakeDetector
             from command_listener import VoiceCommandListener
             
-            self.wake_detector = UltimateStrategicDetector()
+            self.wake_detector = StrategicWakeDetector()
             self.command_listener = VoiceCommandListener()
             print("✅ Strategic components loaded!")
             
@@ -98,7 +98,7 @@ class StrategicGUI:
                 self.adaptive_sensitivity = 0.65
                 self.labels = ['yes', 'no', 'up', 'down', 'left', 'right', 'on', 'off', 'stop', 'go']
             
-            def ultimate_prediction(self, audio):
+            def strategic_prediction(self, audio):
                 audio_level = np.sqrt(np.mean(audio**2))
                 base_confidence = min(audio_level * 3, 0.95)
                 noise = np.random.normal(0, 0.1)
@@ -325,7 +325,7 @@ class StrategicGUI:
                 audio_chunk = self.audio_queue.get(timeout=1.0)
                 self.total_predictions += 1
                 
-                prediction, confidence, inference_time = self.wake_detector.ultimate_prediction(audio_chunk)
+                prediction, confidence, inference_time = self.wake_detector.strategic_prediction(audio_chunk)
                 self.current_confidence = confidence if prediction is not None else 0.0
                 
                 if prediction is not None and confidence > 0.3:

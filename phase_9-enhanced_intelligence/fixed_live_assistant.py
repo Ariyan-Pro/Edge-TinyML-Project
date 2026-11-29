@@ -406,8 +406,8 @@ if __name__ == "__main__":
             assistant.start_listening()
         elif choice == "3":
             # Run the simulated version that worked
-            from ultimate_assistant_integration import demonstrate_ultimate_assistant
-            demonstrate_ultimate_assistant()
+            from assistant_integration import demonstrate_assistant
+            demonstrate_assistant()
         else:
             print("❌ Invalid choice. Running microphone test...")
             test_microphone_only()

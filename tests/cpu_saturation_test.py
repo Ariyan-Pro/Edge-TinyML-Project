@@ -42,7 +42,7 @@ def run_cpu_saturation_test(duration_minutes=3):
         
         # Run simulated KWS inference during stress
         test_start = time.time()
-        time.sleep(0.00364)  # Simulate 3.64ms latency
+        time.sleep(0.00364)  # Simulate low latency
         actual_latency = (time.time() - test_start) * 1000
         
         # Check pass conditions

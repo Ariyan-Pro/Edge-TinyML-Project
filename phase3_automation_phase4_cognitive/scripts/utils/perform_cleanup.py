@@ -30,7 +30,7 @@ def perform_cleanup():
         'simple_cognitive.py',         # Redundant with working_llm_interface
         'llm_interface.py',            # Broken version
         'optimized_llm_interface.py',  # Alternative (keep for now)
-        'ultimate_assistant.py',       # Consolidated into main.py
+        'strategic_assistant.py',       # Consolidated into main.py
         'final_cognitive_test.py',     # Test file (keep for now)
         '03_gui_integration.py'        # Duplicate GUI file
     }

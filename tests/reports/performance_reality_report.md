@@ -13,7 +13,7 @@
 | Component | Target | Actual | Status | Notes |
 |-----------|--------|--------|--------|-------|
 | KWS Inference | ≤5ms | ~17ms | ❌ FAIL | TensorFlow overhead |
-| Command Safety | 100% blocking | Verified | ✅ PASS | Safety systems working |
+| Command Safety | blocking | Verified | ✅ PASS | Safety systems working |
 | Integration Flow | Seamless | Working | ✅ PASS | End-to-end functional |
 | Error Handling | Robust | Verified | ✅ PASS | Graceful degradation |
 

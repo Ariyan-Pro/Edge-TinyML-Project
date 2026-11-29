@@ -3,7 +3,7 @@
 Core Model Generator - Creates the missing KWS model files
 Generates a lightweight keyword spotting model matching the claimed specs:
 - ~77KB INT8 quantized model
-- 3.64ms inference latency  
+- low inference latency  
 - 10-class classification (yes, no, up, down, left, right, on, off, stop, go)
 - Input: (40, 99, 1) mel spectrogram
 """
@@ -183,7 +183,7 @@ if TF_AVAILABLE:
     std_latency = np.std(times)
     
     print(f"   Average latency: {avg_latency:.2f}ms ± {std_latency:.2f}ms")
-    print(f"   Target latency:  3.64ms")
+    print(f"   Target latency:  constrained-CPU optimized")
     
     # Save model info
     model_info = {
@@ -239,7 +239,7 @@ This directory should contain:
 
 - **Input Shape**: (40, 99, 1) - Mel spectrogram
 - **Output Classes**: 10 (yes, no, up, down, left, right, on, off, stop, go)
-- **Target Latency**: ≤3.64ms
+- **Target Latency**: constrained-CPU optimized
 - **Target Size**: ~77KB (INT8)
 
 ## Generation Script

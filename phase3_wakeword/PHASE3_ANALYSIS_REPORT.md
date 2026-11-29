@@ -8,7 +8,7 @@
 - scripts\launch_strategic_gui.py (16.3 KB)
 
 ### Wake Word:
-- scripts\ultimate_strategic_wake_word.py (17.9 KB)
+- scripts\strategic_wake_word.py (17.9 KB)
 - scripts\wake_word_detector.py (8.2 KB)
 
 ### Assistant:

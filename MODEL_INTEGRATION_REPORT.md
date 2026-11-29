@@ -5,7 +5,7 @@
 ### Original Problem
 ```
 🔴 CRITICAL - MISSING CORE MODEL FILES
-Claim: 77KB KWS model with 3.64ms latency
+Claim: 77KB KWS model with low latency
 Reality: NO MODEL FILES EXIST
 Finding: models/ directory does not exist
 Impact: Wake word detection is COMPLETELY NON-FUNCTIONAL
@@ -104,7 +104,7 @@ python wake_word_detector.py
    - Requires TensorFlow
    - Generates real TFLite models
    - ~77KB INT8 quantized models
-   - Target: 3.64ms latency
+   - Target: low latency
 
 ### Verification
 

@@ -33,7 +33,7 @@ cat >  << EOF
 11/26/2025 20:06:41
 
 ## Performance Metrics
-- KWS Latency: 3.64ms average (P95: 3.03ms)
+- KWS Latency: see benchmark reports
 - Model Size: 77KB INT8 quantized
 - Safety Systems: 100% effective
 - Memory Usage: 180-220MB stable

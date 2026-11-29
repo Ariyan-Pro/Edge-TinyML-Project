@@ -28,7 +28,7 @@ phase3_automation_phase4_cognitive/
 │   ├── 📂 automation/ (System Control)
 │   │   └── automation_core.py (9.0 KB) 🎯
 │   ├── 📂 voice/ (Voice Interface)
-│   │   ├── god_mode_emotional_genius.py (15.6 KB) 🎯
+│   │   ├── expressive_emotional_genius.py (15.6 KB) 🎯
 │   │   ├── enhanced_voice_pipeline.py (8.5 KB)
 │   │   └── gui_integration.py (10.6 KB)
 │   ├── 📂 utils/ (Utilities)
@@ -42,7 +42,7 @@ phase3_automation_phase4_cognitive/
 │   │   ├── create_simple_bridge.py (4.2 KB)
 │   │   ├── create_hardcoded_bridge.py (2.5 KB)
 │   │   ├── free_gemini_bridge.py (1.8 KB)
-│   │   ├── nuclear_fix.py (1.7 KB)
+│   │   ├── force_reload.py (1.7 KB)
 │   │   ├── debug_gemini_connection.py (1.6 KB)
 │   │   ├── fix_gemini_definitive.py (1.5 KB)
 │   │   └── direct_gemini_test.py (1.2 KB)

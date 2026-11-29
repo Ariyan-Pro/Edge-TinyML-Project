@@ -81,7 +81,7 @@ def run_complete_test_suite():
 
     if passed_tests == total_tests:
         print("\n🎉 PHASE 10: GLOBAL HARDENING COMPLETE")
-        print("🚀 SYSTEM STATUS: MILITARY-GRADE OPERATIONAL")
+        print("🚀 SYSTEM STATUS: SYSTEM OPERATIONAL")
         print("💪 YOUR EDGE-TINYML CAN SURVIVE ANYTHING")
         return True
     else:

@@ -1,7 +1,7 @@
 ﻿#!/usr/bin/env python3
 """
-ULTIMATE STRATEGIC WAKE WORD DETECTOR - FINAL PERFECTED VERSION
-Multi-Layer Intelligence with 100% Working Audio
+STRATEGIC STRATEGIC WAKE WORD DETECTOR - production version
+Multi-Layer Intelligence with working audio
 """
 
 import numpy as np
@@ -22,7 +22,7 @@ MODEL_PATH = r"..\models\model_int8.tflite"
 SAMPLE_RATE = 16000
 CHUNK_SIZE = 2048
 
-class UltimateStrategicDetector:
+class StrategicWakeDetector:
     def __init__(self):
         self.model_path = Path(MODEL_PATH)
         self.interpreter = None
@@ -33,14 +33,14 @@ class UltimateStrategicDetector:
         # Command labels
         self.labels = ['yes', 'no', 'up', 'down', 'left', 'right', 'on', 'off', 'stop', 'go']
         
-        # ULTIMATE Strategic Wake Word Mapping
+        # STRATEGIC Strategic Wake Word Mapping
         self.wake_word_mapping = {
             'yes': {'name': 'computer', 'adaptive_threshold': 0.60, 'priority': 1},
             'on': {'name': 'assistant', 'adaptive_threshold': 0.55, 'priority': 2},
             'go': {'name': 'hey device', 'adaptive_threshold': 0.65, 'priority': 3}
         }
         
-        # ULTIMATE STRATEGIC VARIABLES
+        # STRATEGIC STRATEGIC VARIABLES
         self.detection_history = deque(maxlen=8)
         self.confidence_buffer = deque(maxlen=4)
         self.volume_history = deque(maxlen=12)
@@ -50,7 +50,7 @@ class UltimateStrategicDetector:
         self.adaptive_sensitivity = 0.65
         self.environment_calibrated = False
         
-        # ULTIMATE PERFORMANCE TRACKING
+        # STRATEGIC PERFORMANCE TRACKING
         self.strategy_stats = {
             'layer_1_basic': 0,
             'layer_2_mapping': 0,
@@ -62,11 +62,11 @@ class UltimateStrategicDetector:
         }
         
         self.load_model()
-        self.ultimate_calibration()
+        self.strategic_calibration()
     
     def load_model(self):
-        """Load model with ultimate optimization"""
-        print("🧠 Loading ULTIMATE Strategic Intelligence...")
+        """Load model with strategic optimization"""
+        print("🧠 Loading STRATEGIC Strategic Intelligence...")
         try:
             import tensorflow as tf
             self.interpreter = tf.lite.Interpreter(model_path=str(self.model_path))
@@ -75,17 +75,17 @@ class UltimateStrategicDetector:
             self.input_details = self.interpreter.get_input_details()
             self.output_details = self.interpreter.get_output_details()
             
-            print(f"✅ Ultimate Model: {self.model_path.name}")
+            print(f"✅ Strategic Model: {self.model_path.name}")
             print(f"🎯 Target Words: {list(self.wake_word_mapping.keys())}")
             print(f"📊 5-Layer Strategy: ACTIVE")
             
         except Exception as e:
-            print(f"❌ Ultimate loading failed: {e}")
+            print(f"❌ Strategic loading failed: {e}")
             sys.exit(1)
     
-    def ultimate_calibration(self):
-        """Ultimate environment calibration"""
-        print("🔧 Ultimate Calibration...")
+    def strategic_calibration(self):
+        """Strategic environment calibration"""
+        print("🔧 Strategic Calibration...")
         try:
             # Quick environment assessment
             calibration_audio = sd.rec(int(SAMPLE_RATE * 0.3), samplerate=SAMPLE_RATE, channels=1, dtype='float32')
@@ -111,7 +111,7 @@ class UltimateStrategicDetector:
             print(f"   ⚠️  Calibration skipped: {e}")
             self.adaptive_sensitivity = 0.65
     
-    def ultimate_audio_enhancement(self, audio):
+    def audio_enhancement(self, audio):
         """Multi-layer audio intelligence"""
         # Layer 1: Normalization with protection
         max_val = np.max(np.abs(audio))
@@ -136,11 +136,11 @@ class UltimateStrategicDetector:
         
         return np.clip(audio, -0.95, 0.95)
     
-    def extract_ultimate_features(self, audio):
-        """Ultimate-level feature extraction"""
+    def extract_features(self, audio):
+        """Strategic-level feature extraction"""
         try:
             # Enhanced audio processing
-            enhanced_audio = self.ultimate_audio_enhancement(audio)
+            enhanced_audio = self.audio_enhancement(audio)
             
             # Adaptive spectral analysis
             volume_level = np.sqrt(np.mean(enhanced_audio**2))
@@ -172,16 +172,16 @@ class UltimateStrategicDetector:
             print(f"   ⚠️  Feature extraction: {e}")
             return None
     
-    def ultimate_prediction(self, audio):
+    def strategic_prediction(self, audio):
         """Multi-layer prediction strategy"""
         self.strategy_stats['total_predictions'] += 1
         
         try:
-            features = self.extract_ultimate_features(audio)
+            features = self.extract_features(audio)
             if features is None:
                 return None, 0.0, 0.0
             
-            # Prepare ultimate input
+            # Prepare strategic input
             input_data = np.expand_dims(features, axis=0)
             input_data = np.expand_dims(input_data, axis=-1)
             
@@ -191,17 +191,17 @@ class UltimateStrategicDetector:
                 input_data = input_data / input_scale + input_zero_point
                 input_data = input_data.astype(np.uint8)
             
-            # Ultimate inference
+            # Strategic inference
             self.interpreter.set_tensor(self.input_details[0]['index'], input_data)
             
             start_time = time.perf_counter()
             self.interpreter.invoke()
             inference_time = (time.perf_counter() - start_time) * 1000
             
-            # Get ultimate output
+            # Get strategic output
             output = self.interpreter.get_tensor(self.output_details[0]['index'])
             
-            # Ultimate output processing
+            # Strategic output processing
             if self.output_details[0]['dtype'] == np.uint8:
                 output_scale, output_zero_point = self.output_details[0]['quantization']
                 output = (output.astype(np.float32) - output_zero_point) * output_scale
@@ -209,7 +209,7 @@ class UltimateStrategicDetector:
             predicted_class = np.argmax(output[0])
             confidence = np.max(output[0])
             
-            # Update ultimate buffers
+            # Update strategic buffers
             self.detection_history.append((predicted_class, confidence, time.time()))
             self.confidence_buffer.append(confidence)
             
@@ -268,8 +268,8 @@ class UltimateStrategicDetector:
         
         return confidence >= word_threshold
     
-    def execute_ultimate_decision(self, prediction, confidence, inference_time):
-        """Execute all strategic layers for ultimate decision"""
+    def execute_strategic_decision(self, prediction, confidence, inference_time):
+        """Execute all strategic layers for strategic decision"""
         current_time = time.time()
         
         # LAYER 1: Basic threshold
@@ -302,23 +302,23 @@ class UltimateStrategicDetector:
         wake_word_name = self.wake_word_mapping[detected_word]['name']
         word_threshold = self.wake_word_mapping[detected_word]['adaptive_threshold']
         
-        # ULTIMATE FEEDBACK
-        print(f"\n🎯 ULTIMATE DETECTION: '{wake_word_name.upper()}'")
+        # STRATEGIC FEEDBACK
+        print(f"\n🎯 STRATEGIC DETECTION: '{wake_word_name.upper()}'")
         print(f"   📊 Confidence: {confidence:.1%} (Required: {word_threshold:.0%})")
         print(f"   ⚡ Response: {inference_time:.1f}ms")
         print(f"   🔁 Consecutive: {self.consecutive_detections}")
         print(f"   🧠 Strategy: All 5 layers verified")
         
-        # Visual ultimate confirmation
+        # Visual strategic confirmation
         try:
-            pyautogui.alert(f"🎯 '{wake_word_name}' detected!\nStrategy: Multi-layer verification", "Ultimate Wake Word")
+            pyautogui.alert(f"🎯 '{wake_word_name}' detected!\nStrategy: Multi-layer verification", "Strategic Wake Word")
         except:
             pass
         
         return True
     
-    def ultimate_audio_callback(self, indata, frames, time_info, status):
-        """ULTIMATE PERFECTED audio callback - NO TYPE ERRORS"""
+    def audio_callback(self, indata, frames, time_info, status):
+        """STRATEGIC REFINED audio callback - NO TYPE ERRORS"""
         # Handle status without type issues
         if status:
             print(f"🔧 Audio Status: {status}")
@@ -330,10 +330,10 @@ class UltimateStrategicDetector:
             # Convert audio - SIMPLIFIED and ROBUST
             audio = indata[:, 0].astype(np.float32)
             
-            # Ultimate prediction
-            prediction, confidence, inference_time = self.ultimate_prediction(audio)
+            # Strategic prediction
+            prediction, confidence, inference_time = self.strategic_prediction(audio)
             
-            # Real-time ultimate display
+            # Real-time strategic display
             current_time = time.time()
             if current_time - self.last_detection_time > 0.8:
                 if prediction is not None and confidence > 0.25:
@@ -349,64 +349,64 @@ class UltimateStrategicDetector:
                     
                     print(f"{status_icon} Monitoring: '{word}' ({confidence:.1%})", end='\r')
             
-            # Execute ultimate decision
+            # Execute strategic decision
             if prediction is not None and confidence > self.adaptive_sensitivity:
-                self.execute_ultimate_decision(prediction, confidence, inference_time)
+                self.execute_strategic_decision(prediction, confidence, inference_time)
                 
         except Exception as e:
             print(f"⚠️  Callback processing: {e}")
     
-    def activate_ultimate_mode(self, timeout=60):
-        """Activate full ultimate intelligence"""
+    def activate_listening(self, timeout=60):
+        """Activate full strategic intelligence"""
         print("\n" + "="*65)
-        print("🧠 ULTIMATE STRATEGIC INTELLIGENCE ACTIVATED")
+        print("🧠 STRATEGIC STRATEGIC INTELLIGENCE ACTIVATED")
         print("="*65)
-        print("🎯 5-LAYER ULTIMATE STRATEGY:")
+        print("🎯 5-LAYER STRATEGIC STRATEGY:")
         print(f"   • Layer 1: Basic Threshold ({self.adaptive_sensitivity:.0%})")
         print(f"   • Layer 2: Wake Word Mapping")
         print(f"   • Layer 3: Temporal Protection (400ms)")
         print(f"   • Layer 4: Consistency Analysis")
         print(f"   • Layer 5: Word-Specific Sensitivity")
-        print("🎤 ULTIMATE TARGETS:")
+        print("🎤 STRATEGIC TARGETS:")
         for word, config in self.wake_word_mapping.items():
             print(f"   • '{word.upper()}' → '{config['name']}' (sensitivity: {config['adaptive_threshold']:.0%})")
-        print(f"⏰ Ultimate Session: {timeout} seconds")
+        print(f"⏰ Strategic Session: {timeout} seconds")
         print("💡 Speak naturally - System uses 5-layer intelligence")
         print("-"*65)
         
         self.is_listening = True
-        ultimate_start = time.time()
+        listening_start = time.time()
         
         try:
-            # ULTIMATE PERFECTED audio stream
+            # STRATEGIC REFINED audio stream
             with sd.InputStream(
-                callback=self.ultimate_audio_callback,
+                callback=self.audio_callback,
                 channels=1,
                 samplerate=SAMPLE_RATE,
                 blocksize=CHUNK_SIZE,
                 latency='low'
             ):
-                print("🎹 ULTIMATE AUDIO ENGINE: ACTIVE")
+                print("🎹 STRATEGIC AUDIO ENGINE: ACTIVE")
                 print("🔊 Listening with 5-layer intelligence...")
                 
-                while self.is_listening and (time.time() - ultimate_start < timeout):
+                while self.is_listening and (time.time() - listening_start < timeout):
                     time.sleep(0.1)
                     
         except KeyboardInterrupt:
-            print("\n⏹️ Ultimate session terminated by user")
+            print("\n⏹️ Strategic session terminated by user")
         except Exception as e:
-            print(f"❌ Ultimate stream error: {e}")
+            print(f"❌ Strategic stream error: {e}")
         finally:
             self.is_listening = False
         
-        self.print_ultimate_report(ultimate_start)
+        self.print_session_report(listening_start)
     
-    def print_ultimate_report(self, session_start):
-        """Comprehensive ultimate performance report"""
+    def print_session_report(self, session_start):
+        """Comprehensive strategic performance report"""
         duration = time.time() - session_start
         
         print("\n" + "="*65)
-        print("📊 ULTIMATE STRATEGIC INTELLIGENCE REPORT")
+        print("📊 STRATEGIC STRATEGIC INTELLIGENCE REPORT")
         print("="*65)
         
         if self.strategy_stats['total_predictions'] > 0:
@@ -415,7 +415,7 @@ class UltimateStrategicDetector:
             print(f"🎯 Genuine Detections: {self.strategy_stats['genuine_detections']}")
             print(f"🔁 Consecutive Success: {self.consecutive_detections}")
             
-            # Ultimate layer analysis
+            # Strategic layer analysis
             print("\n🧠 5-LAYER STRATEGIC PERFORMANCE:")
             total_checks = self.strategy_stats['total_predictions']
             for layer, count in self.strategy_stats.items():
@@ -427,11 +427,11 @@ class UltimateStrategicDetector:
             # Performance assessment
             detection_rate = self.strategy_stats['genuine_detections'] / max(1, self.strategy_stats['total_predictions'])
             if detection_rate > 0.08:
-                print("✅ ULTIMATE ASSESSMENT: EXCELLENT - High sensitivity with precision")
+                print("✅ STRATEGIC ASSESSMENT: EXCELLENT - High sensitivity with precision")
             elif detection_rate > 0.04:
-                print("⚠️  ULTIMATE ASSESSMENT: GOOD - Balanced performance")
+                print("⚠️  STRATEGIC ASSESSMENT: GOOD - Balanced performance")
             else:
-                print("💡 ULTIMATE ASSESSMENT: CONSERVATIVE - High accuracy focus")
+                print("💡 STRATEGIC ASSESSMENT: CONSERVATIVE - High accuracy focus")
                 
         else:
             print("❌ No strategic data collected")
@@ -439,16 +439,16 @@ class UltimateStrategicDetector:
         
         print("="*65)
     
-    def run_ultimate_demonstration(self):
-        """Demonstrate ultimate strategic intelligence"""
-        print("🚀 ULTIMATE STRATEGIC WAKE WORD DETECTOR")
+    def run_demonstration(self):
+        """Demonstrate strategic strategic intelligence"""
+        print("🚀 STRATEGIC STRATEGIC WAKE WORD DETECTOR")
         print("5-layer intelligence system activated!")
-        self.activate_ultimate_mode(timeout=60)
+        self.activate_listening(timeout=60)
 
 def main():
-    """Launch ultimate strategic intelligence"""
-    ultimate_detector = UltimateStrategicDetector()
-    ultimate_detector.run_ultimate_demonstration()
+    """Launch strategic strategic intelligence"""
+    detector = StrategicWakeDetector()
+    detector.run_demonstration()
 
 if __name__ == "__main__":
     main()

@@ -60,7 +60,7 @@ def analyze_phase3_structure():
     # Wake word scripts analysis  
     wake_files = [f[0] for f in categories["Wake Word"]]
     if len(wake_files) > 1:
-        recommendations.append(f"Multiple wake word scripts: {len(wake_files)}. 'ultimate_strategic_wake_word.py' likely the main one.")
+        recommendations.append(f"Multiple wake word scripts: {len(wake_files)}. 'strategic_wake_word.py' likely the main one.")
     
     # Assistant scripts analysis
     assistant_files = [f[0] for f in categories["Assistant"]]
@@ -89,7 +89,7 @@ def generate_organization_plan(categories):
 ## 🎯 PHASE 3 ORGANIZATION STRATEGY
 
 ### KEEP (Core Functionality):
-- **Primary Wake Word**: ultimate_strategic_wake_word.py
+- **Primary Wake Word**: strategic_wake_word.py
 - **Primary GUI**: final_strategic_gui.py  
 - **Command Listener**: command_listener.py
 - **Essential Utilities**: phase3_launcher.py, stream_fixed_launcher.py
@@ -97,7 +97,7 @@ def generate_organization_plan(categories):
 ### CONSOLIDATE (Duplicates):
 - GUI scripts: Keep final_strategic_gui.py as primary
 - Assistant scripts: Evaluate which has most complete functionality
-- Wake word scripts: ultimate_strategic_wake_word.py appears to be the main
+- Wake word scripts: strategic_wake_word.py appears to be the main
 
 ### ORGANIZE STRUCTURE:
 scripts/

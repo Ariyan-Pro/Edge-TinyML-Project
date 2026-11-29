@@ -58,10 +58,10 @@ class FinalStrategicGUI:
     def load_components(self):
         """Load strategic components with error handling"""
         try:
-            from ultimate_strategic_wake_word import UltimateStrategicDetector
+            from strategic_wake_word import StrategicWakeDetector
             from command_listener import VoiceCommandListener
             
-            self.wake_detector = UltimateStrategicDetector()
+            self.wake_detector = StrategicWakeDetector()
             self.command_listener = VoiceCommandListener()
             self.components_loaded = True
             print("✅ All strategic components loaded successfully!")
@@ -91,7 +91,7 @@ class FinalStrategicGUI:
                     'genuine_detections': 0
                 }
             
-            def ultimate_prediction(self, audio):
+            def strategic_prediction(self, audio):
                 """Simulated prediction"""
                 audio_level = np.sqrt(np.mean(audio**2))
                 base_confidence = min(audio_level * 3, 0.95)
@@ -107,7 +107,7 @@ class FinalStrategicGUI:
                 inference_time = np.random.uniform(2.0, 5.0)
                 return predicted_class, confidence, inference_time
             
-            def execute_ultimate_decision(self, prediction, confidence, inference_time):
+            def execute_strategic_decision(self, prediction, confidence, inference_time):
                 """Simulated strategic decision"""
                 if confidence > self.adaptive_sensitivity:
                     detected_word = self.labels[prediction]
@@ -486,17 +486,17 @@ class FinalStrategicGUI:
                 self.total_predictions += 1
                 
                 # Get prediction from detector
-                prediction, confidence, inference_time = self.wake_detector.ultimate_prediction(audio_chunk)
+                prediction, confidence, inference_time = self.wake_detector.strategic_prediction(audio_chunk)
                 self.current_confidence = confidence if prediction is not None else 0.0
                 
                 if prediction is not None and confidence > 0.3:
                     detected_word = self.wake_detector.labels[prediction]
                     
                     # Check for wake word with strategic decision
-                    if hasattr(self.wake_detector, 'execute_ultimate_decision'):
+                    if hasattr(self.wake_detector, 'execute_strategic_decision'):
                         # Real strategic decision
                         if (confidence > self.wake_detector.adaptive_sensitivity and 
-                            self.wake_detector.execute_ultimate_decision(prediction, confidence, inference_time)):
+                            self.wake_detector.execute_strategic_decision(prediction, confidence, inference_time)):
                             self.handle_detection(detected_word, confidence, inference_time)
                     else:
                         # Fallback decision

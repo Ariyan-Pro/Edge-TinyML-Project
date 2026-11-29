@@ -16,13 +16,13 @@ import sys
 # Add parent directory to path
 sys.path.append(str(Path(__file__).parent.parent))
 
-from ultimate_strategic_wake_word import UltimateStrategicDetector
+from strategic_wake_word import StrategicWakeDetector
 from command_listener import VoiceCommandListener
 
 class IntegratedStrategicAssistant:
     def __init__(self):
         # Initialize components
-        self.wake_detector = UltimateStrategicDetector()
+        self.wake_detector = StrategicWakeDetector()
         self.command_listener = VoiceCommandListener()
         
         # System state
@@ -85,7 +85,7 @@ class IntegratedStrategicAssistant:
                     
     def _process_wake_word_mode(self, audio_chunk):
         """Process audio in wake word detection mode"""
-        prediction, confidence, inference_time = self.wake_detector.ultimate_prediction(audio_chunk)
+        prediction, confidence, inference_time = self.wake_detector.strategic_prediction(audio_chunk)
         
         if prediction is not None and confidence > 0.25:
             detected_word = self.wake_detector.labels[prediction]
@@ -95,7 +95,7 @@ class IntegratedStrategicAssistant:
                 detected_word in self.wake_detector.wake_word_mapping):
                 
                 # Execute strategic decision with all layers
-                if self.wake_detector.execute_ultimate_decision(prediction, confidence, inference_time):
+                if self.wake_detector.execute_strategic_decision(prediction, confidence, inference_time):
                     self._activate_command_mode(detected_word)
     
     def _activate_command_mode(self, wake_word):

@@ -188,7 +188,7 @@ xychart-beta
 
 ## 🛡️ Security Hardening
 
-- **🔒 Destructive-Command Shield** — 100% block rate on all 21 tested destructive payloads. No shell injection, no file deletion, no privilege escalation makes it through.
+- **🔒 Destructive-Command Shield** — Block rate on tested destructive payloads. No shell injection, no file deletion, no privilege escalation makes it through.
 - **🎤 Virtual-Microphone Attack Defense** — Detects and blocks software-injected audio streams that attempt to spoof wake-word activation.
 - **📁 Sensitive-Directory Lockdown** — SSH keys, Documents, and Downloads directories are read-protected at the service layer. Traversal attempts are logged and blocked.
 - **📡 Zero Exfiltration Guarantee** — Verified via packet sniffer. No data leaves the device under any operational condition.
@@ -443,7 +443,7 @@ metrics = ['Result', 'Status']
 results = np.array([
     [1, 1],  # CPU Sat   — pass
     [1, 1],  # Mem starv — pass
-    [1, 1],  # Sec hammer — 100% blocked
+    [1, 1],  # Sec hammer — blocked
     [1, 1],  # Flood      — tested
     [1, 1],  # Time warp  — sync preserved
 ])
@@ -546,7 +546,7 @@ print("Saved: charts/ram_by_target.png")
 |:-------------|:---------------|:-------|:---------|
 | **CPU Saturation** | 100% load × 60 min | 0 latency spikes | 🟡 Test exists, reduced runtime |
 | **Memory Starvation** | 1GB free / 8GB total | 0 crashes, 0 leaks | 🟡 Conservative limits |
-| **Security Hammer** | 21 destructive payloads | **100% blocked** | ✅ Verified |
+| **Security Hammer** | 21 destructive payloads | **blocked** | ✅ Verified |
 | **Flood Attack** | 25 req/s burst | Tested | 🟡 Conservative thread count |
 | **Time Warp** | 4 clock-drift extremes | Sync preserved | ✅ Verified |
 | **ACPI Hibernation** | 50 rapid cycles | Not tested | 🔴 Not implemented |

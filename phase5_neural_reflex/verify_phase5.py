@@ -67,7 +67,7 @@ for item, status in verification_items:
 # Final assessment
 print("\n" + "=" * 55)
 if all_passed:
-    print("🎉 PHASE 5.0 - NEURAL REFLEX: 100% COMPLETE!")
+    print("🎉 PHASE 5.0 - NEURAL REFLEX: COMPLETE!")
     print("⭐ ALL REQUIREMENTS SATISFIED ⭐")
     
     print("\n🚀 ACHIEVEMENTS:")

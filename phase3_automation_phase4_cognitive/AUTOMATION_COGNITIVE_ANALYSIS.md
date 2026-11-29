@@ -13,7 +13,7 @@
 
 ### Voice Interface:
 - scripts\voice_interface\enhanced_voice_pipeline.py (8.5 KB)
-- scripts\voice_interface\god_mode_emotional_genius.py (15.6 KB)
+- scripts\voice_interface\expressive_emotional_genius.py (15.6 KB)
 - scripts\voice_interface\gui_integration.py (10.6 KB)
 
 ### Utilities:
@@ -34,4 +34,4 @@
 - scripts\test_bridge.py (0.0 KB)
 
 ### Root Scripts:
-- scripts\nuclear_fix.py (1.7 KB)
+- scripts\force_reload.py (1.7 KB)

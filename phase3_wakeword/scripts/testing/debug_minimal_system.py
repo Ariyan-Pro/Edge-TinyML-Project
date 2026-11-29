@@ -34,13 +34,13 @@ def debug_system():
     # Test 3: Check wake word detector
     print("3. Testing wake word detector...")
     try:
-        from ultimate_strategic_wake_word import UltimateStrategicDetector
-        detector = UltimateStrategicDetector()
+        from strategic_wake_word import StrategicWakeDetector
+        detector = StrategicWakeDetector()
         print("   ✅ Wake word detector loaded")
         
         # Check if it has the right method
-        if hasattr(detector, 'run_ultimate_demonstration'):
-            print("   ✅ Correct method: run_ultimate_demonstration")
+        if hasattr(detector, 'run_demonstration'):
+            print("   ✅ Correct method: run_demonstration")
         else:
             print("   ❌ Missing expected method")
             

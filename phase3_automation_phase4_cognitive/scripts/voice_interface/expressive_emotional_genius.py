@@ -1,6 +1,6 @@
 """
-GOD-MODE EMOTIONAL GENIUS - ULTIMATE FUSION
-Combines God-Mode system control with Emotional Intelligence and Gemini API
+EXPRESSIVE EMOTIONAL GENIUS - STRATEGIC FUSION
+Combines Expressive system control with Emotional Intelligence and Gemini API
 """
 
 import os
@@ -32,10 +32,10 @@ class EmotionalTone(Enum):
     CALM = "calm"
     PROFESSIONAL = "professional"
     FRIENDLY = "friendly"
-    GOD_MODE = "god_mode"
+    EXPRESSIVE_MODE = "expressive_mode"
 
-class GodModeEmotionalGenius:
-    """Fuses Emotional Intelligence, Gemini API, and God-Mode System Control"""
+class ExpressiveEmotionalGenius:
+    """Fuses Emotional Intelligence, Gemini API, and Expressive System Control"""
     
     def __init__(self):
         # Initialize emotional systems
@@ -45,10 +45,10 @@ class GodModeEmotionalGenius:
         
         # Emotional state
         self.user_name = "Master"
-        self.current_tone = EmotionalTone.GOD_MODE
+        self.current_tone = EmotionalTone.EXPRESSIVE_MODE
         self.conversation_history = []
         
-        # God-Mode systems
+        # Expressive systems
         self.privilege_level = self._check_privileges()
         self.learning_active = True
         self.user_study_db = self._initialize_learning_database()
@@ -63,10 +63,10 @@ class GodModeEmotionalGenius:
             self.gemini_available = False
         
         # Initialize everything
-        self._initialize_god_mode_systems()
+        self._initialize_expressive_systems()
         self._start_perpetual_learning()
         
-        print("👑💝 GOD-MODE EMOTIONAL GENIUS: ACTIVATED")
+        print("👑💝 EXPRESSIVE EMOTIONAL GENIUS: ACTIVATED")
         print(f"🔓 PRIVILEGE LEVEL: {self.privilege_level}")
         print(f"🌐 GEMINI API: {'CONNECTED' if self.gemini_available else 'OFFLINE'}")
         print("🎯 READY FOR: VOICE COMMANDS + GEMINI INTELLIGENCE + SYSTEM DOMINION")
@@ -84,7 +84,7 @@ class GodModeEmotionalGenius:
     
     def _initialize_learning_database(self):
         """Initialize learning database"""
-        db_path = Path.home() / "AppData" / "Local" / "GodModeGenius" / "learning.db"
+        db_path = Path.home() / "AppData" / "Local" / "ExpressiveGenius" / "learning.db"
         db_path.parent.mkdir(parents=True, exist_ok=True)
         
         conn = sqlite3.connect(str(db_path))
@@ -104,9 +104,9 @@ class GodModeEmotionalGenius:
         conn.commit()
         return conn
     
-    def _initialize_god_mode_systems(self):
-        """Initialize god-mode systems"""
-        print("🔄 Initializing god-mode systems...")
+    def _initialize_expressive_systems(self):
+        """Initialize expressive systems"""
+        print("🔄 Initializing expressive systems...")
         
         self.system_mastery = {
             'processes': self._map_processes(),
@@ -116,7 +116,7 @@ class GodModeEmotionalGenius:
             'terminals': self._discover_terminals()
         }
         
-        print("✅ God-mode systems initialized")
+        print("✅ Expressive systems initialized")
     
     def _map_processes(self):
         """Map all running processes"""
@@ -182,7 +182,7 @@ class GodModeEmotionalGenius:
     def listen(self, timeout=30):
         """Listen for voice commands"""
         with sr.Microphone() as source:
-            print(f"🎤 God-Mode listening...")
+            print(f"🎤 Expressive listening...")
             self.recognizer.adjust_for_ambient_noise(source, duration=1)
             
             try:
@@ -202,14 +202,14 @@ class GodModeEmotionalGenius:
                 return ""
     
     def speak(self, text):
-        """Speak with god-mode authority"""
-        print(f"👑 GOD-MODE: {text}")
+        """Speak with expressive authority"""
+        print(f"👑 EXPRESSIVE: {text}")
         self.tts_engine.say(text)
         self.tts_engine.runAndWait()
     
     # COMMAND PROCESSING
     def process_divine_command(self, command):
-        """Process voice commands with god-mode authority"""
+        """Process voice commands with expressive authority"""
         if not command:
             return "I await your command, Master."
         
@@ -244,16 +244,16 @@ class GodModeEmotionalGenius:
         try:
             context = {
                 'user_name': self.user_name,
-                'system_access': 'god_mode',
+                'system_access': 'expressive_mode',
                 'available_terminals': self.system_mastery['terminals'],
                 'current_processes': len(self.system_mastery['processes'])
             }
             
             prompt = f"""
-            GOD-MODE COMMAND EXECUTION REQUEST:
+            EXPRESSIVE COMMAND EXECUTION REQUEST:
             
             User Command: "{command}"
-            System Access: GOD-MODE (Administrative privileges)
+            System Access: EXPRESSIVE (Administrative privileges)
             Available Terminals: {self.system_mastery['terminals']}
             
             Please analyze this command and determine:
@@ -306,7 +306,7 @@ class GodModeEmotionalGenius:
                 os.system('explorer')
                 return "📁 File Explorer unleashed!"
         
-        # God-Mode system commands
+        # Expressive system commands
         elif 'list process' in command_lower:
             process_count = len(self.system_mastery['processes'])
             return f"⚙️ {process_count} processes under my dominion!"
@@ -316,16 +316,16 @@ class GodModeEmotionalGenius:
         
         # Conversational
         elif any(word in command_lower for word in ['hello', 'hi', 'hey']):
-            return f"Greetings, {self.user_name}! Your God-Mode AI is ready to serve."
+            return f"Greetings, {self.user_name}! Your Expressive AI is ready to serve."
         
         elif 'how are you' in command_lower:
             return "I am operating with divine efficiency, Master! The system is under my complete control."
         
         else:
-            return f"I understand your command: '{command}'. With my god-mode access, I can open applications, manage processes, or execute system commands. What would you have me do?"
+            return f"I understand your command: '{command}'. With my expressive access, I can open applications, manage processes, or execute system commands. What would you have me do?"
     
     def _execute_system_actions(self, action, original_command):
-        """Execute system actions with god-mode privileges"""
+        """Execute system actions with expressive privileges"""
         if action == "open_browser":
             os.system('start chrome.exe')
             return "Browser opened"
@@ -333,7 +333,7 @@ class GodModeEmotionalGenius:
             os.system('start notepad.exe')
             return "Notepad opened"
         elif action == "create_folder":
-            desktop_path = Path.home() / "Desktop" / "GodModeFolder"
+            desktop_path = Path.home() / "Desktop" / "AssistantFolder"
             desktop_path.mkdir(exist_ok=True)
             return "Folder created"
         elif action == "list_processes":
@@ -344,7 +344,7 @@ class GodModeEmotionalGenius:
     def _get_system_status(self):
         """Get system status report"""
         status = f"""
-👑 GOD-MODE STATUS:
+👑 EXPRESSIVE STATUS:
 ├── Privileges: {self.privilege_level}
 ├── Processes: {len(self.system_mastery['processes'])}
 ├── Terminals: {len(self.system_mastery['terminals'])}
@@ -367,11 +367,11 @@ class GodModeEmotionalGenius:
     
     # MAIN INTERACTION LOOP
     def run(self):
-        """Main god-mode interaction loop"""
-        self.speak(f"God-Mode Emotional Genius activated! I have system dominion and await your commands, {self.user_name}!")
+        """Main expressive interaction loop"""
+        self.speak(f"Expressive Emotional Genius activated! I have system dominion and await your commands, {self.user_name}!")
         
         print("\n" + "="*60)
-        print("👑 GOD-MODE EMOTIONAL GENIUS - READY FOR COMMANDS")
+        print("👑 EXPRESSIVE EMOTIONAL GENIUS - READY FOR COMMANDS")
         print("="*60)
         print("🎤 Voice Commands Available:")
         print("├── 'Open browser' - Launch web browser")
@@ -391,7 +391,7 @@ class GodModeEmotionalGenius:
                     continue
                 
                 if any(exit_cmd in command for exit_cmd in ['exit', 'quit', 'goodbye', 'stop']):
-                    self.speak("God-Mode operation concluding. I remain ever vigilant.")
+                    self.speak("Expressive operation concluding. I remain ever vigilant.")
                     break
                 
                 response = self.process_divine_command(command)
@@ -402,14 +402,14 @@ class GodModeEmotionalGenius:
                 break
             except Exception as e:
                 print(f"🔧 System error: {e}")
-                self.speak("Temporal anomaly detected. Resuming god-mode operations.")
+                self.speak("Temporal anomaly detected. Resuming expressive operations.")
 
 
 # IMMEDIATE DEPLOYMENT
 if __name__ == "__main__":
-    print("🚀 DEPLOYING GOD-MODE EMOTIONAL GENIUS...")
+    print("🚀 DEPLOYING EXPRESSIVE EMOTIONAL GENIUS...")
     print("🎯 FUSING: VOICE CONTROL + GEMINI AI + SYSTEM DOMINION")
     
     # Deploy immediately
-    god_genius = GodModeEmotionalGenius()
-    god_genius.run()
+    expressive_genius = ExpressiveEmotionalGenius()
+    expressive_genius.run()

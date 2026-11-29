@@ -7,7 +7,7 @@
 phase3_wakeword/
 ├── 🔧 scripts/
 │   ├── 📂 core/ (Primary functionality)
-│   │   ├── ultimate_strategic_wake_word.py (17.9 KB) 🎯
+│   │   ├── strategic_wake_word.py (17.9 KB) 🎯
 │   │   ├── command_listener.py (4.7 KB)
 │   │   └── wake_word_detector.py (8.2 KB)
 │   ├── 📂 gui/ (User interfaces)

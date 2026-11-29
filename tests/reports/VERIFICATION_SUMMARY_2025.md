@@ -18,7 +18,7 @@ This report documents the results of testing all major claims made in the Edge-T
 | **42MB RAM Footprint** | From comprehensive_test_report.json | ✅ PASS - Verified partial system load |
 | **Chart Generation** | `python charts/latency_leaderboard.py` | ✅ PASS - Generated 77KB PNG |
 | **Chart Generation** | `python charts/performance_radar.py` | ✅ PASS - Generated 254KB PNG |
-| **Security Shield** | `tests/security/command_injection_mass_test.py` | ✅ PASS - 21/21 attacks blocked |
+| **Security Shield** | `tests/security/command_injection_mass_test.py` | ✅ PASS - tested attacks blocked |
 | **Virtual Mic Defense** | `tests/security/virtual_mic_attack.py` | ✅ PASS - Test runs with sounddevice fallback |
 | **final_check.ps1 Syntax** | PowerShell script analysis | ✅ PASS - Valid syntax, no corruption |
 | **Charts Directory Exists** | `ls -la charts/` | ✅ PASS - Directory contains scripts + generated PNGs |
@@ -28,7 +28,7 @@ This report documents the results of testing all major claims made in the Edge-T
 
 | Target Claim | Why Unverified | Requirements |
 |--------------|----------------|--------------|
-| **3.64ms KWS Latency** | No INT8 TFLite model available | Production TFLite INT8 model + embedded hardware |
+| **KWS Latency** | No INT8 TFLite model available | Production TFLite INT8 model + embedded hardware |
 | **99.6% Accuracy** | No trained model + benchmark dataset | Google Speech Commands V2 + trained model |
 | **180-220MB Full System RAM** | 1.1B GGUF cognitive core not loaded | Full cognitive core deployment |
 | **Phase-10 External Certification** | Self-certified only | Third-party validation |

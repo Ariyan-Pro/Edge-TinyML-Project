@@ -27,7 +27,7 @@ def cleanup_useless_scripts():
             if any(protected in filepath for protected in [
                 'automation_core.py', 
                 'memory_manager.py',
-                'ultimate_strategic_wake_word.py',
+                'strategic_wake_word.py',
                 'hybrid_model_router_optimized.py',
                 'final_optimized_assistant.py',
                 'model_int8.tflite'
