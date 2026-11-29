@@ -1,17 +1,5 @@
-# 🎯 Edge-TinyML Project - Phase 1: Baseline
+# Phase 1 baseline
 
-## 📋 Overview
-Advanced keyword spotting system optimized for edge devices with comprehensive model optimization pipeline.
+This directory contains the first set of experiments for data preparation, baseline model training, and conversion.
 
-## 🚀 Quick Start
-
-### 1. Environment Setup
-```bash
-# Create virtual environment
-python -m venv edge-tinyml-env
-source edge-tinyml-env/bin/activate  # Linux/Mac
-# OR
-.\edge-tinyml-env\Scripts\activate  # Windows
-
-# Install dependencies
-pip install -r requirements.txt
+It is retained as historical context. Supported setup and verification instructions live in the root README and in `tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md`.
