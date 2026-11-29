@@ -1,39 +1,25 @@
-﻿# EDGE-TINYML VERIFICATION REPORT - PERFORMANCE REALITY
-## Generated: 11/24/2025 20:39:21
+# Performance measurement notes
 
-## EXECUTIVE SUMMARY:
-- ✅ **Functional Tests**: ALL PASSING
-- 🚨 **Performance Tests**: KWS latency 17ms vs 5ms target
-- 💡 **Root Cause**: TensorFlow overhead (tflite_runtime unavailable on Windows)
-- 🎯 **Recommendation**: Accept current performance or deploy on Linux for optimal speed
+**Last reviewed:** 2026-11-30
 
-## DETAILED FINDINGS:
+## Measured on the current setup
 
-### PERFORMANCE REALITY:
-| Component | Target | Actual | Status | Notes |
-|-----------|--------|--------|--------|-------|
-| KWS Inference | ≤5ms | ~17ms | ❌ FAIL | TensorFlow overhead |
-| Command Safety | blocking | Verified | ✅ PASS | Safety systems working |
-| Integration Flow | Seamless | Working | ✅ PASS | End-to-end functional |
-| Error Handling | Robust | Verified | ✅ PASS | Graceful degradation |
+| Item | Result | Notes |
+|:--|:--|:--|
+| Wake-word inference | ~17 ms | Windows, full TensorFlow backend |
+| Command safety | tests pass | `tests/security/` |
+| Integration flow | working | local end-to-end flow |
+| Partial RAM | 42 MB | excludes several optional modules |
 
-### TECHNICAL CONSTRAINTS:
-- **tflite_runtime**: Not available for Windows Python 3.11
-- **TensorFlow**: Adds ~12ms overhead vs native tflite
-- **Current Setup**: Functional but suboptimal for real-time
+## Constraint
 
-### MITIGATION OPTIONS:
-1. **Accept Current Performance** (17ms still usable for many applications)
-2. **Deploy on Linux** (where tflite_runtime is available)
-3. **Optimize Model Further** (additional quantization)
-4. **Use Alternative Runtime** (ONNX, OpenVINO)
+`tflite_runtime` is not available for Windows Python 3.11. The full TensorFlow backend adds roughly 12 ms of overhead compared with native TFLite. That explains the difference between the old target and the measured value.
 
-## VERDICT:
-**SYSTEM IS FUNCTIONALLY READY** but with performance limitations on Windows.
-Production deployment recommended on Linux for optimal performance.
+## Options for better numbers
 
-## NEXT PHASE:
-- Security validation testing
-- Endurance testing (48-hour stability)
-- Documentation completion
-- Deployment preparation
+1. Run on Linux with `tflite_runtime` and republish measured latency.
+2. Add a trained quantized model; current `.tflite` files are markers.
+3. Measure full-stack memory after warm-up.
+4. Use an alternative runtime such as ONNX if TFLite remains unavailable.
+
+Do not describe the ~17 ms result as an embedded benchmark. It is a development-machine measurement.

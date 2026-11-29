@@ -1,25 +1,10 @@
-# PHASE 3 SCRIPT ANALYSIS REPORT
+# Phase 3 script inventory
 
-## Current Script Inventory:
+This report lists the scripts present during phase 3. Paths reflect the repository after the later neutral-name refactor.
 
-### GUI:
-- scripts\final_strategic_gui.py (24.1 KB)
-- scripts\integrated_assistant_gui.py (10.6 KB)
-- scripts\launch_strategic_gui.py (16.3 KB)
+- `scripts/core/`: `strategic_wake_word.py`, `wake_word_detector.py`
+- `scripts/gui/`: GUI prototypes
+- `scripts/testing/`: diagnostic and test scripts
+- Root: analysis and launcher utilities
 
-### Wake Word:
-- scripts\strategic_wake_word.py (17.9 KB)
-- scripts\wake_word_detector.py (8.2 KB)
-
-### Assistant:
-- scripts\command_listener.py (4.7 KB)
-- scripts\integrated_assistant.py (3.6 KB)
-
-### Testing:
-- scripts\debug_minimal_system.py (1.9 KB)
-- scripts\test_suite.py (3.9 KB)
-
-### Launch/Utility:
-- analyze_phase3_scripts.py (4.7 KB)
-- scripts\phase3_launcher.py (2.2 KB)
-- scripts\stream_fixed_launcher.py (1.6 KB)
+These are historical experiment notes. Current setup instructions are in the repository README.

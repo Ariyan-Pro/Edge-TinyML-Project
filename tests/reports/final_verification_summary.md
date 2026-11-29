@@ -1,52 +1,32 @@
-﻿# EDGE-TINYML COMPREHENSIVE VERIFICATION SUMMARY
-## Generated: 11/24/2025 21:03:50
+# Verification summary
 
-## EXECUTIVE VERDICT:
-**SYSTEM IS FUNCTIONALLY READY FOR DEPLOYMENT** with noted performance constraints.
+**Last reviewed:** 2026-11-30
 
-## VERIFICATION RESULTS:
+## Result
 
-### ✅ PASSING CRITERIA:
-- **Unit Test Coverage**: 3/3 core modules tested
-- **Integration Testing**: Wake-word → Command flow verified
-- **Safety Systems**: Destructive commands blocked
-- **Error Handling**: Graceful degradation confirmed
-- **Command Recognition**: accuracy on tested commands
+The core local flow is functional on the development machine. Performance is limited by the available backend, and several claims remain unverified.
 
-### 🚨 ACCEPTED LIMITATIONS:
-- **KWS Performance**: 17ms (vs 5ms target) - TensorFlow overhead on Windows
-- **Platform Constraint**: Optimal performance requires Linux deployment
+## Supported by tests
 
-### 🔧 TECHNICAL CONSTRAINTS:
-- tflite_runtime unavailable for Windows Python 3.11
-- TensorFlow adds ~12ms inference overhead
-- Current performance acceptable for non-real-time applications
+- Core module tests: 3 of 3 passing.
+- Wake-word to command flow: exercised by integration tests.
+- Destructive-command gating: covered by security tests.
+- Error handling: graceful degradation when TensorFlow is unavailable.
 
-## DEPLOYMENT RECOMMENDATIONS:
+## Not supported by tests
 
-### OPTION 1: WINDOWS DEPLOYMENT (CURRENT)
-- Functional but suboptimal performance
-- Suitable for development and testing
-- Real-time performance: LIMITED
+- Recognition accuracy on real audio.
+- Embedded latency and power consumption.
+- Full-stack memory footprint.
+- Long-duration stability.
+- External security validation.
 
-### OPTION 2: LINUX DEPLOYMENT (RECOMMENDED)
-- Achieves target 5ms KWS performance
-- tflite_runtime available
-- Production-ready real-time performance
+## Deployment guidance
 
-## NEXT STEPS COMPLETED:
-1. ✅ Unit test infrastructure built
-2. ✅ Integration testing validated  
-3. ✅ Performance reality documented
-4. ✅ Security validation initiated
-5. 🔄 Endurance testing (next)
+Windows is suitable for development and demonstration. Linux with `tflite_runtime` is the intended target for lower latency, but no Linux measurements are published yet. Treat any deployment as a controlled prototype run, not a production rollout.
 
-## FINAL ASSESSMENT:
-**PRODUCTION READINESS: 85%**
+## Source documents
 
-The Edge-TinyML system demonstrates robust functionality, comprehensive safety systems,
-and reliable command execution. Performance limitations are well-understood and
-documented. System is ready for controlled deployment with appropriate performance
-expectations set.
-
-**SIGN-OFF RECOMMENDED** with deployment platform guidance.
+- `tests/reports/performance_reality_report.md`
+- `tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md`
+- `tests/security/`

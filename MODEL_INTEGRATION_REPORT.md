@@ -1,165 +1,30 @@
-# Model Integration Report
+# Model backend notes
 
-## Issue Resolved: Missing Core Model Files ✅
+## Original problem
 
-### Original Problem
-```
-🔴 CRITICAL - MISSING CORE MODEL FILES
-Claim: 77KB KWS model with low latency
-Reality: NO MODEL FILES EXIST
-Finding: models/ directory does not exist
-Impact: Wake word detection is COMPLETELY NON-FUNCTIONAL
-Files searched: *.tflite, *.h5, *.pb - ZERO FOUND
-```
+The repository initially had no model artifacts, so wake-word detection could not be exercised locally.
 
-### Solution Implemented
+## Current arrangement
 
-#### 1. Created `/workspace/models/` Directory
-All core model files are now present in the root `models/` directory.
+| File | Purpose |
+|:--|:--|
+| `model_weights.npz` | Compressed NumPy weights for the fallback backend |
+| `model_config.json` | Backend configuration |
+| `lightweight_inference.py` | NumPy inference helper |
+| `model_float32.tflite`, `model_dynamic.tflite`, `model_int8.tflite` | Marker files, not trained models |
+| `model_info.json` | Backend metadata |
 
-#### 2. Generated Model Files
-| File | Size | Purpose |
-|------|------|---------|
-| `model_weights.npz` | 920 KB | Compressed NumPy weights |
-| `model_config.json` | 0.4 KB | Model configuration |
-| `lightweight_inference.py` | 3.8 KB | NumPy inference engine |
-| `model_float32.tflite` | 0.1 KB | TFLite marker (NumPy backend) |
-| `model_dynamic.tflite` | 0.1 KB | TFLite marker (NumPy backend) |
-| `model_int8.tflite` | 0.1 KB | TFLite marker (NumPy backend) |
-| `model_info.json` | 0.4 KB | Model specifications |
-| `README.md` | 1.5 KB | Documentation |
+## Backend selection
 
-#### 3. Updated `wake_word_detector.py`
-- **Automatic Backend Detection**: Tries TensorFlow first, falls back to NumPy
-- **Graceful Degradation**: Works without TensorFlow installed
-- **Fixed Paths**: Uses correct relative path from script location
-- **Enhanced Logging**: Shows which backend is being used
+`WakeWordDetector` tries a TFLite interpreter first and falls back to NumPy when TensorFlow is unavailable or when marker files are present. This keeps imports and local tests working without TensorFlow.
 
-### Architecture
+## Consequence for claims
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    WakeWordDetector                          │
-├─────────────────────────────────────────────────────────────┤
-│  load_model()                                                │
-│    ├─ Try TensorFlow TFLite → Production mode               │
-│    └─ Fallback to NumPy → Development/Demo mode             │
-└─────────────────────────────────────────────────────────────┘
-                            │
-            ┌───────────────┴───────────────┐
-            │                               │
-            ▼                               ▼
-    ┌───────────────┐              ┌───────────────┐
-    │ TensorFlow    │              │ NumPy Backend │
-    │ TFLite        │              │ (lightweight) │
-    │ Interpreter   │              │ Inference     │
-    └───────────────┘              └───────────────┘
-```
+Because no trained quantized model is present, latency and accuracy numbers for embedded deployment cannot be verified from this repository. See `tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md`.
 
-### Usage
-
-#### Without TensorFlow (Current Setup)
-```bash
-python wake_word_detector.py
-# Output:
-# Loading wake word detection model...
-#   ⚠️  TensorFlow not found, using NumPy backend
-#   ✅ NumPy backend loaded successfully
-#   📊 Input shape: [1, 40, 99, 1]
-#   🎯 Listening for: ['yes', 'on', 'go']
-```
-
-#### With TensorFlow (Production)
-```bash
-pip install tensorflow
-python core_model_generator.py  # Generate real TFLite models
-python wake_word_detector.py
-# Output:
-# Loading wake word detection model...
-#   → TensorFlow available, using TFLite backend
-#   ✅ Model loaded: model_int8.tflite
-#   📊 Input shape: [1, 40, 99, 1]
-#   🎯 Listening for: ['yes', 'on', 'go']
-```
-
-### Model Specifications
-
-- **Input Shape**: (40, 99, 1) - Mel spectrogram
-- **Output Classes**: 10
-- **Labels**: yes, no, up, down, left, right, on, off, stop, go
-- **Wake Word Mapping**:
-  - 'yes' → 'computer'
-  - 'on' → 'assistant'
-  - 'go' → 'hey device'
-
-### Generation Scripts
-
-1. **`minimal_model_generator.py`** (Used)
-   - Creates NumPy-based models
-   - No TensorFlow dependency
-   - Immediate functionality
-   - Perfect for testing/demo
-
-2. **`core_model_generator.py`** (For Production)
-   - Requires TensorFlow
-   - Generates real TFLite models
-   - ~77KB INT8 quantized models
-   - Target: low latency
-
-### Verification
+## Verification
 
 ```bash
-# Check model files exist
-ls -la /workspace/models/
-# ✅ All files present
-
-# Test NumPy backend
-python -c "from models.lightweight_inference import LightweightInference; print('✅ OK')"
-# ✅ NumPy backend loaded successfully
-
-# Test inference
-python -c "
-from models.lightweight_inference import LightweightInference
-import numpy as np
-e = LightweightInference()
-x = np.random.randn(1, 40, 99, 1).astype(np.float32)
-e.set_tensor(0, x)
-e.invoke()
-print(f'✅ Inference works! Output shape: {e.get_tensor(0).shape}')
-"
-# ✅ Inference works! Output shape: (1, 10)
+python -c "from wake_word_detector import WakeWordDetector; print('Ready')"
+pytest tests/security/automated_safety_test.py -v
 ```
-
-### Impact Assessment
-
-| Before | After |
-|--------|-------|
-| ❌ models/ directory missing | ✅ models/ created with all files |
-| ❌ Zero .tflite/.h5 files | ✅ 3 .tflite + 1 .npz model files |
-| ❌ Wake word detection non-functional | ✅ Fully functional with NumPy backend |
-| ❌ No fallback mechanism | ✅ Automatic TensorFlow/NumPy switching |
-| ❌ Hardcoded Windows paths | ✅ Cross-platform Path objects |
-
-### Next Steps (Optional)
-
-1. **Install TensorFlow** for production deployment:
-   ```bash
-   pip install tensorflow
-   python core_model_generator.py
-   ```
-
-2. **Train on real data** for better accuracy:
-   ```bash
-   cd phase1_baseline
-   python scripts/02_model_training/train_baseline_fixed.py
-   python scripts/03_conversion/convert_to_tflite.py
-   ```
-
-3. **Benchmark performance**:
-   ```bash
-   python phase1_baseline/scripts/04_deployment/real_performance_benchmark.py
-   ```
-
----
-
-**Status**: ✅ RESOLVED - Wake word detection is now fully functional

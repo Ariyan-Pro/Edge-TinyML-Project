@@ -1,15 +1,21 @@
-﻿OPTIMIZED PROJECT STRUCTURE - POST CLEANUP
-==========================================
-PRESERVED CORE DIRECTORIES:
-- phase_9-enhanced_intelligence/     (Current Production Phase)
-- phase1_baseline/models/production/ (KWS Model)
-- phase3_automation_phase4_cognitive/scripts/ (Automation Core)
-- phase6_self_optimizing_core/scripts/ (Resource Management)
-- tests/unit/                        (Validated Unit Tests)
+STRUCTURE REPORT - Edge-TinyML
+================================
+Last reviewed: 2026-11-30
 
-CLEANED DIRECTORIES:
-- Removed redundant test scripts
-- Consolidated empty directories  
-- Eliminated duplicate validation files
+CURRENT LAYOUT
+- Root modules: wake_word_detector.py and supporting generators
+- models/: fallback weights, config, and marker files
+- phase*/ directories: chronological experiments retained for traceability
+- scripts/: logging, metrics, and deployment helpers
+- tests/: safety, stress, integration, and performance checks
+- charts/: local chart generation
+- deployment/: service definitions
 
-PRODUCTION-READY STATUS: ✅ MAINTAINED
+CLEANUP ACTIONS ALREADY APPLIED
+- Removed redundant scripts
+- Removed obsolete runtime output from tracked source paths where possible
+- Renamed experimental modules to neutral names
+
+STATUS
+The structure is readable but still contains historical experiments.
+They are documented rather than presented as supported entry points.

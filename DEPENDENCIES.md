@@ -25,16 +25,16 @@ pip install numpy scipy soundfile sounddevice prometheus_client pytest
 
 ### Optional: Full Feature Set
 
-For production with TensorFlow acceleration and advanced audio features:
+For the full local stack with TensorFlow and advanced audio features:
 
 ```bash
-# Production mode (~500MB total)
+# Full local mode (~500MB total)
 pip install tensorflow>=2.16.0 librosa pyaudio
 ```
 
 | Package | Additional Size | Purpose |
 |---------|----------------|---------|
-| `tensorflow` | ~450MB | TFLite GPU/CPU acceleration |
+| `tensorflow` | ~450MB | TensorFlow / TFLite runtime |
 | `librosa` | ~150MB | Advanced audio analysis |
 | `pyaudio` | ~5MB | Alternative audio backend |
 

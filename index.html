@@ -855,20 +855,23 @@
 
     <!-- Hero Section -->
     <section class="hero" id="overview">
-        <div class="hero-badge">OFFLINE Voice Assistant</div>
-        <h1>Edge-TinyML v1.0</h1>
-        <p class="hero-subtitle">On-device · Zero Cloud · Zero Telemetry</p>
-        
+        <div class="hero-badge">Local-first voice assistant prototype</div>
+        <h1>Edge-TinyML</h1>
+        <p class="hero-subtitle">Wake-word detection, command safety, and documented limits</p>
+
         <div class="hero-stats">
             <div class="stat-item">
                 <div class="stat-value">~17ms</div>
-                <div class="stat-label">KWS Latency</div>
+                <div class="stat-label">Measured dev latency</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">42MB</div>
-                <div class="stat-label">RAM Footprint</div>
+                <div class="stat-value">3/3</div>
+                <div class="stat-label">Core tests passing</div>
             </div>
-
+            <div class="stat-item">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Cloud dependencies</div>
+            </div>
         </div>
 
         <div class="scroll-indicator">
@@ -878,417 +881,202 @@
         </div>
     </section>
 
-    <!-- BentoGrid Features Section -->
+    <!-- Overview -->
     <section class="bento-section">
         <div class="section-header">
-            <h2 class="section-title">Core Capabilities</h2>
-            <p class="section-subtitle">Engineered for robustness and privacy</p>
+            <h2 class="section-title">What this project is</h2>
+            <p class="section-subtitle">A research prototype, presented with its evidence</p>
         </div>
 
         <div class="bento-grid">
             <div class="bento-card large visible">
-                <div class="bento-icon">⚡</div>
-                <h3>Ultra-Low Latency KWS Engine</h3>
-                <p>Keyword spotting engine with sub-20ms latency using a 77KB quantized model. Trained on Google Speech Commands dataset with TensorFlow Lite Micro runtime.</p>
-                <span class="bento-metric">~17ms Measured</span>
+                <div class="bento-icon">🎙️</div>
+                <h3>On-device wake-word detection</h3>
+                <p>Detection runs locally through a TFLite backend with a NumPy fallback, so the detector can be imported without TensorFlow installed.</p>
             </div>
-
             <div class="bento-card tall">
-                <div class="bento-icon">🧠</div>
-                <h3>5-Layer Strategic Intelligence</h3>
-                <p>Connects KWS to cognitive core through intent classification, context vector cache, emotion detection, memory retrieval, and command routing.</p>
-                <span class="bento-metric">5 Intelligence Layers</span>
+                <div class="bento-icon">🛡️</div>
+                <h3>Command safety checks</h3>
+                <p>Destructive-command gating is covered by executable tests in the repository.</p>
             </div>
-
             <div class="bento-card">
-                <div class="bento-icon">💡</div>
-                <h3>Cognitive LLM Core</h3>
-                <p>TinyLlama 1.1B GGUF quantized model for complex command processing. Fully on-device inference with no cloud dependencies.</p>
-                <span class="bento-metric">1.1B Parameters</span>
+                <div class="bento-icon">📓</div>
+                <h3>Documented verification</h3>
+                <p>Unverified claims are labelled as such in a dedicated report.</p>
             </div>
-
             <div class="bento-card">
-                <div class="bento-icon">🔒</div>
-                <h3>AES-256 Data Vault</h3>
-                <p>All conversation history and sensitive configuration encrypted at rest with AES-256 encryption.</p>
-                <span class="bento-metric">AES-256 Encrypted</span>
+                <div class="bento-icon">🧪</div>
+                <h3>Runnable tests</h3>
+                <p>Security, stress, integration, and benchmark suites are included.</p>
             </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">🎤</div>
-                <h3>Virtual-Mic Attack Defense</h3>
-                <p>Detects and blocks software-injected audio streams attempting to spoof wake-word activation.</p>
-                <span class="bento-metric">Active Defense</span>
-            </div>
-
             <div class="bento-card large">
-                <div class="bento-icon">🖥️</div>
-                <h3>Multi-Platform Deployment</h3>
-                <p>Deploy from embedded MCU (ESP32, Raspberry Pi ≤3W) to Windows enterprise servers (PID 4512 with triple auto-restart) to Android via Termux.</p>
-                <span class="bento-metric">MCU → Desktop → Server</span>
+                <div class="bento-icon">🗂️</div>
+                <h3>Traceable experiments</h3>
+                <p>Numbered phase directories preserve the development history instead of hiding it.</p>
             </div>
-
             <div class="bento-card">
-                <div class="bento-icon">📊</div>
-                <h3>Self-Optimizing Core</h3>
-                <p>Auto-tuner and memory sentinel with configurable 0.9GB memory ceiling. Resource-aware model switching.</p>
-                <span class="bento-metric">0.9GB Ceiling</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">🔄</div>
-                <h3>Enterprise Service Hardening</h3>
-                <p>Runs as PID 4512 with triple auto-restart on 30-second cadence. Service death does not equal assistant death.</p>
-                <span class="bento-metric">99.98% Uptime</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">📡</div>
-                <h3>Zero Exfiltration Guarantee</h3>
-                <p>Verified via packet sniffer. No data leaves the device under any operational condition.</p>
-                <span class="bento-metric">0% Data Leakage</span>
+                <div class="bento-icon">🐧</div>
+                <h3>Linux target</h3>
+                <p>Native <code>tflite_runtime</code> on Linux is the intended path for lower latency.</p>
             </div>
         </div>
     </section>
 
-    <!-- Architecture Pipeline Section -->
+    <!-- Architecture -->
     <section class="architecture" id="architecture">
         <div class="section-header">
-            <h2 class="section-title">Three-Stage Inference Pipeline</h2>
-            <p class="section-subtitle">Genius-level hybrid architecture from wake word to cognitive response</p>
+            <h2 class="section-title">Architecture</h2>
+            <p class="section-subtitle">A simple local pipeline with optional extensions</p>
         </div>
 
-        <div class="pipeline-container">
+        <div class="pipeline">
             <div class="pipeline-stage">
-                <div class="stage-number">01</div>
-                <div class="stage-content">
-                    <h3>KWS Stage <span class="stage-tag">77 KB</span></h3>
-                    <p>Microphone input processed through keyword spotting model with confidence threshold filtering. Sleep mode activated when below threshold.</p>
-                    <div class="stage-specs">
-                        <span class="spec-item"><strong>Latency:</strong> ~17ms</span>
-                        <span class="spec-item"><strong>Model:</strong> TFLite Micro</span>
-                        <span class="spec-item"><strong>Threshold:</strong> 0.55–0.70</span>
-                    </div>
-                </div>
+                <h3>Audio input <span class="stage-tag">local</span></h3>
+                <p>Microphone input via sounddevice, with PortAudio required on the host.</p>
             </div>
-
             <div class="pipeline-stage">
-                <div class="stage-number">02</div>
-                <div class="stage-content">
-                    <h3>Strategic Intelligence <span class="stage-tag">5-Layer</span></h3>
-                    <p>Five-layer intelligence pipeline connecting KWS to cognitive core: Intent Classification → Context Vector Cache → Emotion Detection → Memory Retrieval → Command Routing.</p>
-                    <div class="stage-specs">
-                        <span class="spec-item"><strong>Layer 1:</strong> Intent</span>
-                        <span class="spec-item"><strong>Layer 2:</strong> Context</span>
-                        <span class="spec-item"><strong>Layer 3:</strong> Emotion</span>
-                        <span class="spec-item"><strong>Layer 4:</strong> Memory</span>
-                        <span class="spec-item"><strong>Layer 5:</strong> Routing</span>
-                    </div>
-                </div>
+                <h3>Wake word <span class="stage-tag">TFLite / NumPy</span></h3>
+                <p>Backend selection happens at load time; marker TFLite files select the NumPy fallback.</p>
             </div>
-
             <div class="pipeline-stage">
-                <div class="stage-number">03</div>
-                <div class="stage-content">
-                    <h3>Cognitive LLM <span class="stage-tag">1.1B GGUF</span></h3>
-                    <p>TinyLlama 1.1B GGUF quantized model processes routed commands and generates responses entirely on-device.</p>
-                    <div class="stage-specs">
-                        <span class="spec-item"><strong>Model:</strong> TinyLlama</span>
-                        <span class="spec-item"><strong>Size:</strong> 1.1B Params</span>
-                        <span class="spec-item"><strong>Format:</strong> Q4 Quantized</span>
-                    </div>
-                </div>
+                <h3>Command layer <span class="stage-tag">gated</span></h3>
+                <p>Commands pass through safety checks before any local action is taken.</p>
+            </div>
+            <div class="pipeline-stage">
+                <h3>Extensions <span class="stage-tag">experimental</span></h3>
+                <p>Automation, memory, and monitoring modules are phase experiments, not supported entry points.</p>
             </div>
         </div>
     </section>
 
-    <!-- Comparison Section -->
+    <!-- Evidence -->
     <section class="comparison" id="comparison">
         <div class="section-header">
-            <h2 class="section-title">Competitive Benchmark</h2>
-            <p class="section-subtitle">How Edge-TinyML compares to industry leaders</p>
+            <h2 class="section-title">Measured vs unverified</h2>
+            <p class="section-subtitle">Read this before quoting a number from the project</p>
         </div>
-
-        <div class="table-container">
-            <table class="comparison-table">
-                <thead>
-                    <tr>
-                        <th>Capability</th>
-                        <th>Edge-TinyML</th>
-                        <th>Alexa / Google</th>
-                        <th>Other OSS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Privacy</td>
-                        <td><span class="check">✓ offline</span></td>
-                        <td><span class="cross">✗ Cloud-only</span></td>
-                        <td><span class="partial">⚠ Mixed</span></td>
-                    </tr>
-                    <tr>
-                        <td>Latency</td>
-                        <td><span class="check">✓ ~17ms KWS</span></td>
-                        <td><span class="partial">⚠ 200–500ms</span></td>
-                        <td><span class="partial">⚠ 10–50ms</span></td>
-                    </tr>
-                    <tr>
-                        <td>Security</td>
-                        <td><span class="check">✓ attack blocking</span></td>
-                        <td><span class="partial">⚠ Undisclosed</span></td>
-                        <td><span class="partial">⚠ Varies</span></td>
-                    </tr>
-                    <tr>
-                        <td>Deployment</td>
-                        <td><span class="check">✓ MCU → Desktop → Server</span></td>
-                        <td><span class="cross">✗ Cloud tethered</span></td>
-                        <td><span class="partial">⚠ Embedded only</span></td>
-                    </tr>
-                    <tr>
-                        <td>Cost</td>
-                        <td><span class="check">✓ Free & Open Source</span></td>
-                        <td><span class="cross">✗ Subscription</span></td>
-                        <td><span class="partial">⚠ Varies</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <table>
+            <thead>
+                <tr><th>Item</th><th>Status</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Wake-word inference</td><td>Measured</td><td>~17 ms with TensorFlow on Windows</td></tr>
+                <tr><td>Partial-system RAM</td><td>Measured</td><td>42 MB, not a full-stack measurement</td></tr>
+                <tr><td>Core module tests</td><td>Measured</td><td>3/3 passing</td></tr>
+                <tr><td>Embedded latency</td><td>Unverified</td><td>No target hardware deployment</td></tr>
+                <tr><td>Recognition accuracy</td><td>Unverified</td><td>No labelled dataset evaluation</td></tr>
+                <tr><td>External security audit</td><td>Not performed</td><td>Internal tests only</td></tr>
+            </tbody>
+        </table>
     </section>
 
-    <!-- Security Section -->
+    <!-- Safety -->
     <section class="security" id="security">
         <div class="section-header">
-            <h2 class="section-title">Security Hardening</h2>
-            <p class="section-subtitle">Tested to destruction, proven in silence</p>
+            <h2 class="section-title">Safety checks</h2>
+            <p class="section-subtitle">What the repository actually tests</p>
         </div>
 
         <div class="security-grid">
             <div class="security-card">
-                <h4><span class="check">✓</span> Destructive-Command Shield</h4>
-                <p>Destructive payloads are blocked before execution. No shell injection, file deletion, or privilege escalation makes it through.</p>
-                <div class="shield-badge">BLOCKED</div>
+                <h4><span class="check">✓</span> Destructive-command gating</h4>
+                <p>Command-injection and file-corruption tests are included under <code>tests/security/</code>.</p>
             </div>
-
             <div class="security-card">
-                <h4><span class="check">✓</span> Virtual-Microphone Attack Defense</h4>
-                <p>Detects and blocks software-injected audio streams that attempt to spoof wake-word activation.</p>
-                <div class="shield-badge">ACTIVE DEFENSE</div>
+                <h4><span class="check">✓</span> Local execution</h4>
+                <p>No cloud service is required for the core wake-word and command flow.</p>
             </div>
-
             <div class="security-card">
-                <h4><span class="check">✓</span> Sensitive-Directory Lockdown</h4>
-                <p>SSH keys, Documents, and Downloads directories are read-protected at the service layer. Traversal attempts logged and blocked.</p>
-                <div class="shield-badge">READ-PROTECTED</div>
+                <h4><span class="check">✓</span> Graceful fallback</h4>
+                <p>The detector imports and runs with a NumPy backend when TensorFlow is absent.</p>
             </div>
-
             <div class="security-card">
-                <h4><span class="check">✓</span> Zero Exfiltration Guarantee</h4>
-                <p>Verified via packet sniffer. No data leaves the device under any operational condition.</p>
-                <div class="shield-badge">PACKET VERIFIED</div>
-            </div>
-
-            <div class="security-card">
-                <h4><span class="check">✓</span> Enterprise Service Hardening</h4>
-                <p>Runs as PID 4512 with triple auto-restart on 30-second cadence. Service death does not equal assistant death.</p>
-                <div class="shield-badge">99.98% UPTIME</div>
-            </div>
-
-            <div class="security-card">
-                <h4><span class="check">✓</span> AES-256 Data Vault</h4>
-                <p>All conversation history and sensitive config encrypted at rest.</p>
-                <div class="shield-badge">AES-256 ENCRYPTED</div>
+                <h4><span class="check">—</span> External validation</h4>
+                <p>No third-party audit has been performed; this is listed as a limitation.</p>
             </div>
         </div>
     </section>
 
-    <!-- Use Cases Section -->
+    <!-- Use cases -->
     <section class="use-cases">
         <div class="section-header">
-            <h2 class="section-title">Mission-Critical Use Cases</h2>
-            <p class="section-subtitle">Deploy once, forget forever</p>
+            <h2 class="section-title">Where it fits</h2>
+            <p class="section-subtitle">Realistic uses for a prototype</p>
         </div>
 
         <div class="use-case-grid">
             <div class="use-case-card">
-                <h3>Enterprise Desktop</h3>
-                <ul>
-                    <li>12 hardened OS-automation commands</li>
-                    <li>Windows service (PID 4512)</li>
-                    <li>Triple auto-restart (30s)</li>
-                    <li>Resource-aware model switching</li>
-                </ul>
-                <div class="kpi-badge">KPI: 99.98% Uptime</div>
+                <h3>Local prototyping</h3>
+                <p>Experiment with wake-word behaviour without an API key or cloud account.</p>
             </div>
-
             <div class="use-case-card">
-                <h3>Privacy-First Edge AI</h3>
-                <ul>
-                    <li>Zero-cloud pipeline</li>
-                    <li>AES-256 data vault</li>
-                    <li>Raspberry Pi ≤3W footprint</li>
-                    <li>On-device wake-word trainer</li>
-                </ul>
-                <div class="kpi-badge">KPI: 0% Data Leakage</div>
+                <h3>Reference implementation</h3>
+                <p>Study a small pipeline that separates detection, safety, and optional extensions.</p>
             </div>
-
             <div class="use-case-card">
-                <h3>Autonomous Sys-Admin</h3>
-                <ul>
-                    <li>Self-optimising inference core</li>
-                    <li>0.9GB memory ceiling</li>
-                    <li>Hot-plug plugin ecosystem</li>
-                    <li>Cross-platform state sync</li>
-                </ul>
-                <div class="kpi-badge">KPI: ~17ms Latency</div>
+                <h3>Benchmark baseline</h3>
+                <p>Use the included suites as a starting point for real measurements on your own hardware.</p>
             </div>
         </div>
     </section>
 
-    <!-- Torture Tests Section -->
+    <!-- Test coverage -->
     <section class="bento-section">
         <div class="section-header">
-            <h2 class="section-title">Global Hardening Report</h2>
-            <p class="section-subtitle">CIS-style torture suite validation</p>
+            <h2 class="section-title">Verification coverage</h2>
+            <p class="section-subtitle">Six of eight stress categories are implemented</p>
         </div>
-
         <div class="bento-grid">
-            <div class="bento-card">
-                <div class="bento-icon">🔥</div>
-                <h3>CPU Saturation</h3>
-                <p>100% load × 60 min stress test with zero latency spikes recorded during sustained operation.</p>
-                <span class="bento-metric">0 SPIKES</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">💾</div>
-                <h3>Memory Starvation</h3>
-                <p>1GB free / 8GB total memory constraint testing with zero crashes or memory leaks detected.</p>
-                <span class="bento-metric">0 CRASHES</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">🛡️</div>
-                <h3>Security Hammer</h3>
-                <p>Destructive payloads tested across attack vectors.</p>
-                <span class="bento-metric">BLOCKED</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">🌊</div>
-                <h3>Flood Attack</h3>
-                <p>25 req/s burst request flood testing with conservative thread count protection.</p>
-                <span class="bento-metric">TESTED</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">⏰</div>
-                <h3>Time Warp</h3>
-                <p>4 clock-drift extreme scenarios tested with system time manipulation defense active.</p>
-                <span class="bento-metric">SYNC PRESERVED</span>
-            </div>
-
-            <div class="bento-card">
-                <div class="bento-icon">📁</div>
-                <h3>File Corruption</h3>
-                <p>Integrity verification system tested and validated against corruption attacks.</p>
-                <span class="bento-metric">VERIFIED</span>
-            </div>
+            <div class="bento-card"><div class="bento-icon">💾</div><h3>CPU saturation</h3><p>Limited-duration test present.</p></div>
+            <div class="bento-card"><div class="bento-icon">🧠</div><h3>Memory starvation</h3><p>Conservative limits on consumer hardware.</p></div>
+            <div class="bento-card"><div class="bento-icon">🛡️</div><h3>Command injection</h3><p>Passing in local runs.</p></div>
+            <div class="bento-card"><div class="bento-icon">📁</div><h3>File corruption</h3><p>Passing in local runs.</p></div>
+            <div class="bento-card"><div class="bento-icon">⏰</div><h3>Time warp</h3><p>Passing in local runs.</p></div>
+            <div class="bento-card"><div class="bento-icon">🌊</div><h3>Flood and virtual mic</h3><p>Conservative test parameters.</p></div>
         </div>
     </section>
 
-    <!-- Quick Start Section -->
+    <!-- Quick start -->
     <section class="quick-start" id="quickstart">
         <div class="section-header">
-            <h2 class="section-title">Quick Start</h2>
-            <p class="section-subtitle">Get running in minutes</p>
+            <h2 class="section-title">Quick start</h2>
+            <p class="section-subtitle">Python 3.11 or newer</p>
         </div>
-
-        <div class="code-container">
-            <div class="code-header">
-                <div class="code-dot"></div>
-                <div class="code-dot"></div>
-                <div class="code-dot"></div>
-            </div>
-            <div class="code-block">
-                <pre><code><span class="code-comment"># Clone repository</span>
-<span class="code-keyword">git clone</span> https://github.com/Ariyan-Pro/Edge-TinyML-Project.git
-<span class="code-keyword">cd</span> Edge-TinyML-Project
-
-<span class="code-comment"># Create virtual environment</span>
-<span class="code-keyword">python</span> -m venv edge-tinyml-prod
-
-<span class="code-comment"># Activate (Windows PowerShell)</span>
-.\edge-tinyml-prod\Scripts\Activate.ps1
-
-<span class="code-comment"># Install dependencies</span>
-<span class="code-keyword">pip install</span> -r requirements.txt
-
-<span class="code-comment"># Verify system health</span>
-<span class="code-keyword">python</span> -c <span class="code-string">"from wake_word_detector import WakeWordDetector; print('Ready')"</span>
-
-<span class="code-comment"># Start listening (offline)</span>
-<span class="code-keyword">from</span> wake_word_detector <span class="code-keyword">import</span> WakeWordDetector
-detector = WakeWordDetector()
-detector.start_listening()
-<span class="code-comment"># Say "computer" to activate!</span></code></pre>
-            </div>
-        </div>
+        <pre><code>git clone https://github.com/Ariyan-Pro/Edge-TinyML-Project.git
+cd Edge-TinyML-Project
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -c "from wake_word_detector import WakeWordDetector; print('Ready')"
+pytest tests/ -v</code></pre>
     </section>
 
-    <!-- Documentation Section -->
+    <!-- Docs -->
     <section class="docs-section" id="docs">
         <div class="section-header">
             <h2 class="section-title">Documentation</h2>
-            <p class="section-subtitle">Comprehensive guides and references</p>
+            <p class="section-subtitle">Start with the verification report</p>
         </div>
-
         <div class="docs-grid">
-            <a href="./docs/installation.md" class="doc-link">
-                <h4>Installation Guide</h4>
-                <p>Bare-metal → Docker → Android deployment</p>
-            </a>
-            <a href="./docs/configuration.md" class="doc-link">
-                <h4>Configuration Manual</h4>
-                <p>200+ flags and tuning tables</p>
-            </a>
-            <a href="./tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md" class="doc-link">
-                <h4>Performance Verification</h4>
-                <p>Radical transparency on verified claims</p>
-            </a>
-            <a href="./CONTRIBUTING.md" class="doc-link">
-                <h4>Contributing Guide</h4>
-                <p>Join the silent revolution</p>
-            </a>
-            <a href="./DEPENDENCIES.md" class="doc-link">
-                <h4>Dependencies</h4>
-                <p>Complete dependency documentation</p>
-            </a>
-            <a href="./LICENSE" class="doc-link">
-                <h4>License</h4>
-                <p>MIT License details</p>
-            </a>
+            <div class="doc-card"><h4>Claims and verification</h4><p>tests/reports/PERFORMANCE_CLAIMS_VERIFICATION.md</p></div>
+            <div class="doc-card"><h4>Performance notes</h4><p>tests/reports/performance_reality_report.md</p></div>
+            <div class="doc-card"><h4>Dependency setup</h4><p>DEPENDENCIES.md</p></div>
+            <div class="doc-card"><h4>Model backend</h4><p>MODEL_INTEGRATION_REPORT.md</p></div>
+            <div class="doc-card"><h4>Project status</h4><p>project_health_report.txt</p></div>
+            <div class="doc-card"><h4>Full README</h4><p>README.md</p></div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <div class="footer-logo">Edge-TinyML v1.0</div>
-            
+            <div class="footer-logo">Edge-TinyML</div>
             <div class="footer-badges">
-                <span class="badge">~17ms Latency</span>
-                <span class="badge">6/8 Torture Tests</span>
+                <span class="badge">Python 3.11+</span>
+                <span class="badge">Local-first prototype</span>
+                <span class="badge">Documented limits</span>
             </div>
-
-            <div class="footer-links">
-                <a href="https://github.com/Ariyan-Pro/Edge-TinyML-Project">GitHub</a>
-                <a href="https://github.com/Ariyan-Pro/Edge-TinyML-Project/issues">Issues</a>
-                <a href="https://github.com/Ariyan-Pro/Edge-TinyML-Project/releases">Releases</a>
-                <a href="./CONTRIBUTING.md">Contribute</a>
-            </div>
-
             <p class="footer-copy">
-                Built by Ariyan-Pro · MIT License · Genius-Level Intelligence, Zero Cloud Dependencies
+                Built by Ariyan-Pro · No license declared yet · See the verification report before quoting metrics
             </p>
         </div>
     </footer>

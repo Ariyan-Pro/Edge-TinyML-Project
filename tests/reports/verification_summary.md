@@ -1,28 +1,23 @@
-﻿# EDGE-TINYML VERIFICATION REPORT
-## Generated: 11/24/2025 20:26:36
+# Verification summary
 
-## TEST SUMMARY:
-- ✅ Unit Tests: 3/3 PASSING
-- ✅ Integration Tests: Basic flow PASSING  
-- ✅ Safety Systems: Active and verified
-- 🚨 Performance: KWS latency exceeds target (17.26ms vs 5ms target)
+**Last reviewed:** 2026-11-30
 
-## CRITICAL METRICS:
-| Component | Status | Metric | Target | Actual |
-|-----------|--------|--------|--------|--------|
-| KWS Latency | ❌ FAIL | Inference Time | ≤5ms | 17.26ms |
-| Safety Gating | ✅ PASS | Command Blocking | 100% | Verified |
-| Command Recognition | ✅ PASS | Accuracy | ≥95% | 100% |
-| Error Handling | ✅ PASS | Unknown Commands | Proper | Verified |
+## Results
 
-## RECOMMENDATIONS:
-1. **HIGH PRIORITY**: Optimize KWS performance (17.26ms → ≤5ms)
-2. Continue with security validation tests
-3. Begin endurance testing
-4. Expand test coverage to other modules
+| Check | Result | Notes |
+|:--|:--|:--|
+| Core unit tests | 3/3 passing | historical run |
+| Basic integration flow | passing | wake word to command |
+| Safety gating | passing | command-blocking tests |
+| KWS latency | 17.26 ms measured | exceeds the 5 ms development target |
 
-## NEXT STEPS:
-- Performance optimization for KWS
-- Security validation suite
-- 48-hour endurance test
-- Final acceptance criteria validation
+## Interpretation
+
+Functional checks pass locally. The latency target was not met on the Windows setup, mainly because of TensorFlow overhead. Accuracy figures in earlier notes were not produced by a labelled dataset evaluation and are not repeated here.
+
+## Next checks
+
+1. Linux benchmark with `tflite_runtime`
+2. Accuracy evaluation with a labelled dataset
+3. Endurance and full-stack memory profiling
+4. Security review
